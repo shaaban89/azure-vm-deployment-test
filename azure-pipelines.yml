@@ -1,0 +1,35 @@
+trigger:
+  branches:
+    include:
+      - main
+
+
+stages:
+  - stage: Terraform
+    displayName: Terraform Validation
+    jobs:
+      - job: TerraformValidate
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - checkout: self
+          - script: |
+             cd terraform
+             terraform init -input=false
+             terraform validate
+             terraform plan -input=false || true
+            displayName: 'Terraform init/validate/plan (preview)'
+
+
+  - stage: Ansible
+    displayName: Ansible Syntax Check
+    jobs:
+      - job: AnsibleCheck
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - checkout: self
+          - script: |
+             sudo apt-get update && sudo apt-get install -y ansible
+             ansible-playbook ansible/playbook.yml --syntax-check
+            displayName: 'Ansible Syntax Check

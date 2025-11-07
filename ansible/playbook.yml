@@ -1,0 +1,10 @@
+---
+- name: Configure Azure VM (Preview)
+  hosts: all
+  gather_facts: no
+
+
+  tasks:
+    - name: Example package install (not executed in preview)
+      debug:
+      msg: "This would install nginx on a deployed VM."
